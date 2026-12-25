@@ -128,6 +128,8 @@ struct Retardo {
 
 struct Proc : AudioProcessor {
   Shared s; Synthesiser synth; MidiKeyboardState keys;
+  dsp::Phaser<float> phaser; Reverb reverb; Retardo dl[2], ec[2], mod[2]; float lp[2] = {}, lfo = 0, lfo2 = 0; double sr = 44100;
+  Shared s; Synthesiser synth; MidiKeyboardState keys;
    dsp::Phaser<float> phaser; Reverb reverb; Retardo dl[2], ec[2], mod[2]; float lp[2] = {}, lfo = 0, lfo2 = 0; double sr = 44100;  Shared Shared s; Synthesiser synth; MidiKeyboardState keys; s; Synthesiser synth; MidiKeyboardState keys;
   Proc() : AudioProcessor(BusesProperties().withOutput("Salida", AudioChannelSet::stereo(), true)) {
     for (int i = 0; i < NP; ++i) addParameter(s.p[i] = new AudioParameterFloat(ParameterID{"p" + String(i), 1}, pnames[i], 0.0f, 1.0f, defs[i]));

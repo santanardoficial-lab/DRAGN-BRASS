@@ -119,7 +119,7 @@ struct Voice : SynthesiserVoice {
   }
 };
 
-struct Line {
+struct Retardo {
   std::vector<float> b; int w = 0;
   void prepare(int n) { b.assign((size_t) n, 0); w = 0; }
   float read(float d) const { float r = w - d; const int n = (int) b.size(); while (r < 0) r += n; int i = (int) r; float fr = r - i; return b[(size_t) (i % n)] * (1 - fr) + b[(size_t) ((i + 1) % n)] * fr; }
@@ -128,7 +128,7 @@ struct Line {
 
 struct Proc : AudioProcessor {
   Shared s; Synthesiser synth; MidiKeyboardState keys;
-  dsp::Phaser<float> phaser; Reverb reverb; Line dl[2], ec[2], mod[2]; float lp[2] = {}, lfo = 0, lfo2 = 0; double sr = 44100;
+  Retardo dl[2], ec[2], mod[2];
   Proc() : AudioProcessor(BusesProperties().withOutput("Salida", AudioChannelSet::stereo(), true)) {
     for (int i = 0; i < NP; ++i) addParameter(s.p[i] = new AudioParameterFloat(ParameterID{"p" + String(i), 1}, pnames[i], 0.0f, 1.0f, defs[i]));
     for (int i = 0; i < 16; ++i) synth.addVoice(new Voice(s));
